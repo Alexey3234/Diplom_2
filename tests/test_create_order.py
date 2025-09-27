@@ -11,7 +11,7 @@ class TestCreateOrder:
     def test_create_order_with_valid_ingredients_and_auth(self, create_user):
         response, payload, login_data, token = create_user
         ingredients = Helpers.get_ingredients()
-        valid_ingredients = [ingredient["_id"] for ingredient in ingredients[:2]]
+        valid_ingredients = Helpers.get_first_n_ingredients(ingredients, 2)
         order_response = Helpers.create_order(valid_ingredients, token)
         assert order_response.status_code == 200
         assert order_response.json()[ResponseFields.SUCCESS] == True
@@ -20,7 +20,7 @@ class TestCreateOrder:
     @allure.step("Проверка создания заказа без авторизации")
     def test_create_order_with_valid_ingredients_without_auth(self):
         ingredients = Helpers.get_ingredients()
-        valid_ingredients = [ingredient["_id"] for ingredient in ingredients[:2]]
+        valid_ingredients = Helpers.get_first_n_ingredients(ingredients, 2)
         order_response = Helpers.create_order(valid_ingredients)
         assert order_response.status_code == 200
         assert order_response.json()[ResponseFields.SUCCESS] == True
